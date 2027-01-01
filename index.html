@@ -1,431 +1,71 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="uk">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>До Нового року · New Year Countdown</title>
-<meta name="description" content="New Year countdown for any time zone, with fireworks and an animated greeting at midnight.">
-<meta property="og:title" content="New Year Countdown">
-<meta property="og:description" content="Pick a time zone, wait for midnight, enjoy the fireworks.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎆</text></svg>">
-<meta name="claude:search" content="Зворотний відлік до Нового року з вибором часового поясу. Показує годинник і дні, години, хвилини, секунди, а опівночі запускає салют, анімоване привітання та мелодію. New Year countdown with fireworks.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;600;900&family=Caveat:wght@700&display=swap">
-<style>
-:root{--ink:#f4f1ff;--mute:#a9a3cf;--gold:#ffd166;--line:rgba(255,255,255,.14);--card:rgba(255,255,255,.06)}
-*{box-sizing:border-box;margin:0;padding:0}
-[hidden]{display:none!important}
-body{min-height:100vh;background:radial-gradient(120% 90% at 50% 100%,#2b1f63 0%,#120d33 45%,#05040f 100%) fixed;color:var(--ink);font-family:Unbounded,system-ui,sans-serif;overflow-x:hidden}
-canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
-main{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(14px,2.6vh,30px);padding:24px 16px;text-align:center}
-h1{font-weight:300;font-size:clamp(16px,2.6vw,26px)}
-h1 b{color:var(--gold);font-weight:900}
-#gear{position:fixed;z-index:5;top:max(14px,env(safe-area-inset-top));right:14px;width:46px;height:46px;padding:0;font-size:22px;line-height:1;transition:opacity .5s}
-#menu{position:fixed;z-index:4;top:0;right:0;bottom:0;width:min(340px,100%);overflow-y:auto;background:rgba(18,13,51,.97);border-left:1px solid var(--line);padding:72px 20px 24px;display:flex;flex-direction:column;gap:14px;text-align:left}
-#menu label{display:flex;flex-direction:column;gap:6px;font-size:11px;color:var(--mute)}
-#menu p{font-size:10px;line-height:1.7;color:var(--mute);margin-top:auto}
-.idle #gear:not([aria-expanded="true"]):not(:focus-visible){opacity:0}
-.clean,.idle{cursor:none}
-.clean #gear,.clean #menu{display:none!important}
-body{touch-action:manipulation;-webkit-user-select:none;user-select:none}
-input{-webkit-user-select:text;user-select:text}
-select,input,button{font:inherit;font-size:13px;color:var(--ink);background:#1c1647;border:1px solid var(--line);border-radius:999px;padding:11px 18px}
-button{cursor:pointer}button:hover{border-color:var(--gold)}
-button.primary{background:var(--gold);color:#221700;border-color:var(--gold);font-weight:600}
-:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-select,input{width:100%}
-#clock{width:clamp(130px,30vh,300px);height:auto}
-#now{font-size:clamp(20px,3vw,30px);font-weight:600;font-variant-numeric:tabular-nums}
-#date{font-size:12px;color:var(--mute);margin-top:6px}
-#count{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(6px,1.4vw,16px);width:min(760px,100%)}
-.u{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(12px,2.4vw,26px) 4px}
-.u strong{display:block;font-size:clamp(28px,7.4vw,76px);font-weight:900;font-variant-numeric:tabular-nums;line-height:1}
-.u span{display:block;margin-top:8px;font-size:clamp(9px,1.4vw,13px);color:var(--mute)}
-#final{position:fixed;inset:0;z-index:3;display:grid;place-items:center;background:rgba(5,4,15,.9);font-size:min(52vw,60vh);font-weight:900;color:var(--gold)}
-#final span{animation:beat 1s ease-out}
-@keyframes beat{from{transform:scale(1.5);opacity:0}30%{opacity:1}to{transform:scale(.85);opacity:.7}}
-#party{position:fixed;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px}
-#stage{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3vh;width:100%}
-.big{font-size:clamp(34px,10vw,128px);font-weight:900;line-height:1.15;text-shadow:0 0 40px rgba(255,140,80,.55),0 4px 0 rgba(0,0,0,.35)}
-.sub{font-family:Caveat,cursive;font-size:clamp(28px,5.5vw,62px);text-shadow:0 2px 12px #000}
-.ch{display:inline-block;opacity:0;animation:pop .7s cubic-bezier(.2,1.6,.4,1) forwards, wave 2.2s ease-in-out infinite;background:linear-gradient(#fff6c9,#ffd166 45%,#ff7a59);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 0 18px rgba(255,150,70,.55))}
-.word{display:inline-block;white-space:nowrap}
-.big,.sub{max-width:100%;overflow-wrap:anywhere}
-.sub{animation:rise 1.2s .9s both}
-.icons{font-size:clamp(40px,8vw,90px);animation:rise 1s .4s both, bob 3s 1.4s ease-in-out infinite}
-@keyframes pop{from{opacity:0;transform:translateY(60px) scale(.2) rotate(-25deg)}to{opacity:1;transform:none}}
-@keyframes wave{50%{translate:0 -10px}}
-@keyframes rise{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
-@keyframes bob{50%{translate:0 -14px}}
-#stage.out{opacity:0;transform:scale(1.15);transition:.5s}
-@media (prefers-reduced-motion:reduce){.ch,.sub,.icons{animation-duration:.01s;animation-delay:0s!important;animation-iteration-count:1}}
-</style>
-</head>
-<body>
-<canvas id="sky"></canvas>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>До Нового року · New Year Countdown</title>
+    <meta
+      name="description"
+      content="New Year countdown for any time zone, with fireworks and an animated greeting at midnight."
+    />
+    <meta property="og:title" content="New Year Countdown" />
+    <meta property="og:description" content="Pick a time zone, wait for midnight, enjoy the fireworks." />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;600;900&family=Caveat:wght@700&display=swap"
+    />
+  </head>
+  <body>
+    <canvas id="sky"></canvas>
 
-<button id="gear" aria-controls="menu" aria-expanded="false">⚙️</button>
-<aside id="menu" hidden>
-  <label><span data-t="lang"></span><select id="lang"></select></label>
-  <label><span data-t="tz"></span><select id="tz"></select></label>
-  <label><span data-t="name"></span><input id="who" maxlength="30" autocomplete="off"></label>
-  <button id="snd" aria-pressed="false"></button>
-  <button id="full" data-t="full"></button>
-  <button id="test" class="primary" data-t="test"></button>
-  <button id="back" data-t="back" hidden></button>
-  <button id="share" data-t="share"></button>
-  <p data-t="help"></p>
-</aside>
+    <button id="gear" aria-controls="menu" aria-expanded="false">⚙️</button>
+    <aside id="menu" hidden>
+      <label
+        ><span data-t="lang"></span
+        ><select id="lang"></select
+      ></label>
+      <label
+        ><span data-t="tz"></span
+        ><select id="tz"></select
+      ></label>
+      <label><span data-t="name"></span><input id="who" maxlength="30" autocomplete="off" /></label>
+      <button id="snd" aria-pressed="false"></button>
+      <button id="full" data-t="full"></button>
+      <button id="test" class="primary" data-t="test"></button>
+      <button id="back" data-t="back" hidden></button>
+      <button id="share" data-t="share"></button>
+      <p data-t="help"></p>
+    </aside>
 
-<main id="home">
-  <h1 id="head"></h1>
-  <div id="count">
-    <div class="u"><strong id="d">–</strong><span id="dl"></span></div>
-    <div class="u"><strong id="h">–</strong><span id="hl"></span></div>
-    <div class="u"><strong id="m">–</strong><span id="ml"></span></div>
-    <div class="u"><strong id="s">–</strong><span id="sl"></span></div>
-  </div>
-  <svg id="clock" viewBox="-100 -100 200 200" aria-hidden="true">
-    <circle r="96" fill="rgba(255,255,255,.05)" stroke="#ffd166" stroke-width="2.5"/>
-    <g id="ticks"></g>
-    <line id="hh" y2="-48" stroke="#f4f1ff" stroke-width="7" stroke-linecap="round"/>
-    <line id="mh" y2="-70" stroke="#f4f1ff" stroke-width="4.5" stroke-linecap="round"/>
-    <line id="sh" y1="16" y2="-78" stroke="#ff7a59" stroke-width="2" stroke-linecap="round"/>
-    <circle r="5" fill="#ffd166"/>
-  </svg>
-  <div><div id="now"></div><div id="date"></div></div>
-</main>
+    <main id="home">
+      <h1 id="head"></h1>
+      <div id="count">
+        <div class="u"><strong id="d">–</strong><span id="dl"></span></div>
+        <div class="u"><strong id="h">–</strong><span id="hl"></span></div>
+        <div class="u"><strong id="m">–</strong><span id="ml"></span></div>
+        <div class="u"><strong id="s">–</strong><span id="sl"></span></div>
+      </div>
+      <svg id="clock" viewBox="-100 -100 200 200" aria-hidden="true">
+        <circle r="96" fill="rgba(255,255,255,.05)" stroke="#ffd166" stroke-width="2.5" />
+        <g id="ticks"></g>
+        <line id="hh" y2="-48" stroke="#f4f1ff" stroke-width="7" stroke-linecap="round" />
+        <line id="mh" y2="-70" stroke="#f4f1ff" stroke-width="4.5" stroke-linecap="round" />
+        <line id="sh" y1="16" y2="-78" stroke="#ff7a59" stroke-width="2" stroke-linecap="round" />
+        <circle r="5" fill="#ffd166" />
+      </svg>
+      <div>
+        <div id="now"></div>
+        <div id="date"></div>
+      </div>
+    </main>
 
-<div id="final" hidden aria-live="assertive"></div>
+    <div id="final" hidden aria-live="assertive"></div>
 
-<section id="party" hidden>
-  <div id="stage" aria-live="polite"></div>
-</section>
+    <section id="party" hidden>
+      <div id="stage" aria-live="polite"></div>
+    </section>
 
-<script>
-const $ = id => document.getElementById(id);
-const store = {get:k=>{try{return localStorage.getItem(k)}catch{return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch{}}};
-
-/* ---------- мови ---------- */
-// s: [заголовок, підпис] для кожної сцени після «Happy New Year»; {y} — рік
-const T = {
-uk:{label:'Українська',title:'До Нового року',head:'До {y} року залишилось',settings:'Налаштування',lang:'Мова',tz:'Часовий пояс',name:'Кого вітаємо',optional:'необов’язково',on:'Увімкнути звук',off:'Вимкнути звук',full:'На весь екран',test:'Репетиція за 10 секунд',back:'Повернутися до годинника',share:'Скопіювати посилання',copied:'Скопійовано',help:'F — весь екран, M — звук. З повного екрана: Esc або подвійний дотик.',mine:'Ваш пояс',popular:'Популярні',all:'Усі',hi:'{n}, ',s:[['З Новим роком!','Щиро вітаємо!'],['Бажаємо всього найкращого!','Нехай усе задумане збудеться'],['Миру і тепла','Щоб рідні були поруч і здорові'],['Щастя та удачі','Нових перемог, подорожей і радісних днів'],['Ласкаво просимо, {y}!','Нехай це буде найкращий рік']]},
-en:{label:'English',title:'New Year Countdown',head:'Time left until {y}',settings:'Settings',lang:'Language',tz:'Time zone',name:'Who are we greeting',optional:'optional',on:'Turn sound on',off:'Turn sound off',full:'Full screen',test:'Rehearse in 10 seconds',back:'Back to the clock',share:'Copy link',copied:'Copied',help:'F — full screen, M — sound. To leave full screen: Esc or double tap.',mine:'Your zone',popular:'Popular',all:'All',hi:'{n}, ',s:[['Cheers to {y}!','Warmest wishes!'],['All the very best!','May all your plans come true'],['Peace and warmth','May your loved ones be near and healthy'],['Joy and good luck','New wins, new journeys, bright days'],['Welcome, {y}!','May it be the best year yet']]},
-pl:{label:'Polski',title:'Do Nowego Roku',head:'Do {y} roku zostało',settings:'Ustawienia',lang:'Język',tz:'Strefa czasowa',name:'Komu składamy życzenia',optional:'opcjonalnie',on:'Włącz dźwięk',off:'Wyłącz dźwięk',full:'Pełny ekran',test:'Próba za 10 sekund',back:'Wróć do zegara',share:'Kopiuj link',copied:'Skopiowano',help:'F — pełny ekran, M — dźwięk. Wyjście z pełnego ekranu: Esc lub podwójne dotknięcie.',mine:'Twoja strefa',popular:'Popularne',all:'Wszystkie',hi:'{n}, ',s:[['Szczęśliwego Nowego Roku!','Serdeczne życzenia!'],['Wszystkiego najlepszego!','Niech spełnią się wszystkie plany'],['Pokoju i ciepła','Niech bliscy będą obok i w zdrowiu'],['Radości i szczęścia','Nowych sukcesów, podróży i pięknych dni'],['Witaj, {y}!','Niech to będzie najlepszy rok']]},
-de:{label:'Deutsch',title:'Countdown bis Neujahr',head:'Noch bis {y}',settings:'Einstellungen',lang:'Sprache',tz:'Zeitzone',name:'Wen grüßen wir',optional:'optional',on:'Ton einschalten',off:'Ton ausschalten',full:'Vollbild',test:'Probe in 10 Sekunden',back:'Zurück zur Uhr',share:'Link kopieren',copied:'Kopiert',help:'F — Vollbild, M — Ton. Vollbild verlassen: Esc oder Doppeltippen.',mine:'Deine Zone',popular:'Beliebt',all:'Alle',hi:'{n}, ',s:[['Frohes neues Jahr!','Herzliche Grüße!'],['Alles Gute!','Mögen alle Pläne gelingen'],['Frieden und Wärme','Mögen die Liebsten nah und gesund sein'],['Glück und Freude','Neue Erfolge, Reisen und helle Tage'],['Willkommen, {y}!','Möge es das beste Jahr werden']]},
-fr:{label:'Français',title:'Compte à rebours du Nouvel An',head:'Avant {y}, il reste',settings:'Réglages',lang:'Langue',tz:'Fuseau horaire',name:'Qui fêtons-nous',optional:'facultatif',on:'Activer le son',off:'Couper le son',full:'Plein écran',test:'Répétition dans 10 secondes',back:'Retour à l’horloge',share:'Copier le lien',copied:'Copié',help:'F — plein écran, M — son. Quitter le plein écran : Échap ou double appui.',mine:'Votre fuseau',popular:'Populaires',all:'Tous',hi:'{n}, ',s:[['Bonne année !','Nos vœux les plus chaleureux'],['Meilleurs vœux !','Que tous vos projets se réalisent'],['Paix et douceur','Que vos proches soient près de vous et en bonne santé'],['Joie et chance','De nouvelles réussites, des voyages et de beaux jours'],['Bienvenue, {y} !','Que ce soit la plus belle année']]},
-es:{label:'Español',title:'Cuenta atrás para Año Nuevo',head:'Para {y} faltan',settings:'Ajustes',lang:'Idioma',tz:'Zona horaria',name:'A quién felicitamos',optional:'opcional',on:'Activar sonido',off:'Silenciar',full:'Pantalla completa',test:'Ensayo en 10 segundos',back:'Volver al reloj',share:'Copiar enlace',copied:'Copiado',help:'F — pantalla completa, M — sonido. Para salir: Esc o doble toque.',mine:'Tu zona',popular:'Populares',all:'Todas',hi:'{n}, ',s:[['¡Feliz Año Nuevo!','¡Nuestros mejores deseos!'],['¡Todo lo mejor!','Que se cumplan todos tus planes'],['Paz y calidez','Que los tuyos estén cerca y con salud'],['Alegría y suerte','Nuevos logros, viajes y días felices'],['¡Bienvenido, {y}!','Que sea el mejor año']]},
-it:{label:'Italiano',title:'Conto alla rovescia per Capodanno',head:'Al {y} mancano',settings:'Impostazioni',lang:'Lingua',tz:'Fuso orario',name:'Chi festeggiamo',optional:'facoltativo',on:'Attiva audio',off:'Disattiva audio',full:'Schermo intero',test:'Prova tra 10 secondi',back:'Torna all’orologio',share:'Copia link',copied:'Copiato',help:'F — schermo intero, M — audio. Per uscire: Esc o doppio tocco.',mine:'Il tuo fuso',popular:'Popolari',all:'Tutti',hi:'{n}, ',s:[['Buon anno!','I nostri migliori auguri!'],['Tante belle cose!','Che tutti i tuoi progetti si avverino'],['Pace e calore','Che i tuoi cari siano vicini e in salute'],['Gioia e fortuna','Nuovi successi, viaggi e giorni felici'],['Benvenuto, {y}!','Che sia l’anno più bello']]},
-pt:{label:'Português',title:'Contagem para o Ano Novo',head:'Para {y} faltam',settings:'Definições',lang:'Idioma',tz:'Fuso horário',name:'Quem saudamos',optional:'opcional',on:'Ligar som',off:'Desligar som',full:'Ecrã inteiro',test:'Ensaio em 10 segundos',back:'Voltar ao relógio',share:'Copiar ligação',copied:'Copiado',help:'F — ecrã inteiro, M — som. Para sair: Esc ou toque duplo.',mine:'O seu fuso',popular:'Populares',all:'Todos',hi:'{n}, ',s:[['Feliz Ano Novo!','Os melhores votos!'],['Tudo de bom!','Que todos os planos se realizem'],['Paz e carinho','Que os seus estejam perto e com saúde'],['Alegria e sorte','Novas conquistas, viagens e dias felizes'],['Bem-vindo, {y}!','Que seja o melhor ano']]}
-};
-
-const params = new URLSearchParams(location.hash.slice(1));
-let lang = [params.get('lang'), store.get('ny-lang'), ...navigator.languages.map(l=>l.slice(0,2)), 'en'].find(l=>l && Object.hasOwn(T,l));
-const tr = k => T[lang][k];
-
-/* ---------- часові пояси ---------- */
-const canon = z => z.replace('Europe/Kiev','Europe/Kyiv');
-const local = canon(Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC');
-const popular = ['Pacific/Auckland','Australia/Sydney','Asia/Tokyo','Asia/Dubai','Europe/Kyiv','Europe/Warsaw','Europe/Berlin','Europe/London','America/New_York','America/Toronto','America/Los_Angeles'];
-const valid = z => { try { new Intl.DateTimeFormat('en',{timeZone:z}); return true } catch { return false } };
-const all = Intl.supportedValuesOf ? Intl.supportedValuesOf('timeZone') : popular;
-let zone = canon([params.get('tz'), store.get('ny-tz'), local].find(z=>z && valid(z)) || 'UTC');
-
-function zoneLabel(z){
-  const min = Math.round(offset(Date.now(),z)/60000), a = Math.abs(min);
-  return `${canon(z).replaceAll('_',' ')} (UTC${min<0?'−':'+'}${Math.floor(a/60)}${a%60?':'+String(a%60).padStart(2,'0'):''})`;
-}
-function fillZones(){
-  $('tz').replaceChildren();
-  const seen = new Set();
-  const add = (label, list) => {
-    const g = document.createElement('optgroup'); g.label = label;
-    list.filter(valid).forEach(z => { g.append(new Option(zoneLabel(z), z)); seen.add(z) });
-    $('tz').append(g);
-  };
-  add(tr('mine'), [local]);
-  add(tr('popular'), popular);
-  add(tr('all'), [...new Set(all.map(canon))]);
-  if (!seen.has(zone)) add(tr('all'), [zone]);
-  $('tz').value = zone;
-}
-
-const fmts = {};
-function parts(ts, z){
-  const f = fmts[z] ||= new Intl.DateTimeFormat('en-US',{timeZone:z,hourCycle:'h23',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',second:'numeric'});
-  return Object.fromEntries(f.formatToParts(ts).filter(p=>p.type!=='literal').map(p=>[p.type,+p.value]));
-}
-const offset = (ts,z) => { const p = parts(ts,z); return Date.UTC(p.year,p.month-1,p.day,p.hour,p.minute,p.second) - Math.floor(ts/1000)*1000 };
-function midnight(year,z){
-  const guess = Date.UTC(year,0,1);
-  return guess - offset(guess - offset(guess,z), z);
-}
-
-/* ---------- стан ---------- */
-let rehearsal = 0, partying = false, dismissed = '', lastFinal = null, partyYear = 0;
-
-for (let i=0;i<60;i++){
-  const l = document.createElementNS('http://www.w3.org/2000/svg','line');
-  l.setAttribute('y1', i%5 ? -88 : -82); l.setAttribute('y2', -92);
-  l.setAttribute('stroke', i%5 ? '#6f68a0' : '#f4f1ff'); l.setAttribute('stroke-width', i%5 ? 1 : 2.5);
-  l.setAttribute('transform', `rotate(${i*6})`); $('ticks').append(l);
-}
-
-function tick(){
-  const now = Date.now(), p = parts(now,zone);
-  const newYearDay = p.month===1 && p.day===1;
-  const target = rehearsal || midnight(p.year+1, zone);
-  const left = Math.max(0, Math.ceil((target-now)/1000));
-  const year = newYearDay ? p.year : p.year+1;
-
-  const head = tr('head').split('{y}'), b = document.createElement('b');
-  b.textContent = p.year+1;
-  if ($('head').textContent !== head.join(b.textContent)) $('head').replaceChildren(head[0], b, head[1]||'');
-  const pad = n => String(n).padStart(2,'0');
-  $('d').textContent = Math.floor(left/86400);
-  $('h').textContent = pad(Math.floor(left/3600)%24);
-  $('m').textContent = pad(Math.floor(left/60)%60);
-  $('s').textContent = pad(left%60);
-  unit('dl','day',Math.floor(left/86400)); unit('hl','hour',Math.floor(left/3600)%24);
-  unit('ml','minute',Math.floor(left/60)%60); unit('sl','second',left%60);
-  $('now').textContent = `${pad(p.hour)}:${pad(p.minute)}:${pad(p.second)}`;
-  $('date').textContent = new Intl.DateTimeFormat(lang,{timeZone:zone,weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(now);
-  $('hh').setAttribute('transform',`rotate(${(p.hour%12)*30+p.minute/2})`);
-  $('mh').setAttribute('transform',`rotate(${p.minute*6+p.second/10})`);
-  $('sh').setAttribute('transform',`rotate(${p.second*6})`);
-
-  const counting = left>0 && left<=10 && !partying;
-  $('final').hidden = !counting;
-  if (counting && lastFinal!==left){
-    lastFinal = left;
-    const s = document.createElement('span'); s.textContent = left; $('final').replaceChildren(s);
-    tone(880, 0, .18, .2);
-  }
-
-  const rang = rehearsal && now>=rehearsal;
-  if (partying && !rehearsal && !newYearDay) stopParty();
-  if (!partying && (rang || (!rehearsal && newYearDay && dismissed!==zone+p.year))) startParty(year);
-}
-function unit(id, name, n){
-  const f = new Intl.NumberFormat(lang,{style:'unit',unit:name,unitDisplay:'long'});
-  const text = f.formatToParts(n).find(x=>x.type==='unit')?.value || name;
-  if ($(id).textContent !== text) $(id).textContent = text;
-}
-
-/* ---------- привітання ---------- */
-let sceneTimer, scene = 0;
-function scenes(year){
-  const who = $('who').value.trim();
-  const fill = t => t.replaceAll('{y}',year);
-  const icons = ['🎄✨🎁','🌟💛🌟','🕊️🏡❤️','🍀🚀🎉','🥳🍾🥳'];
-  return [
-    ['Happy New Year!', `${year}`, '🎆🥂🎆'],
-    ...tr('s').map(([t,s],i) => [fill(t), (who && i<2 ? tr('hi').replace('{n}',who) + s[0].toLocaleLowerCase(lang) + s.slice(1) : s), icons[i]])
-  ];
-}
-function show(list){
-  const [title, sub, icons] = list[scene++ % list.length];
-  const stage = $('stage'); stage.className=''; stage.replaceChildren();
-  const add = (cls, text) => { const e = document.createElement('div'); e.className=cls; e.textContent=text||''; stage.append(e); return e };
-  add('icons', icons);
-  const h = add('big'); let i = 0;
-  title.split(' ').forEach((w,n)=>{
-    if(n) h.append(' ');
-    const word = document.createElement('span'); word.className='word';
-    [...w].forEach(c=>{ const s=document.createElement('span'); s.className='ch'; s.textContent=c; s.style.animationDelay=`${i*.06}s, ${1+i*.09}s`; i++; word.append(s) });
-    h.append(word);
-  });
-  add('sub', sub);
-  sceneTimer = setTimeout(()=>{ stage.className='out'; sceneTimer = setTimeout(()=>show(list),500) }, 5200);
-}
-function startParty(year){
-  partying = true; partyYear = year; scene = 0;
-  $('final').hidden = true; $('home').hidden = true; $('party').hidden = false; $('back').hidden = false;
-  closeMenu();
-  show(scenes(year));
-  playSong();
-}
-function stopParty(){
-  partying = false; rehearsal = 0; lastFinal = null;
-  clearTimeout(sceneTimer); hush(); rockets.length = sparks.length = confetti.length = 0;
-  $('party').hidden = true; $('home').hidden = false; $('back').hidden = true;
-}
-function restartScenes(){ if(partying){ clearTimeout(sceneTimer); scene = 0; show(scenes(partyYear)) } }
-
-/* ---------- салют і сніг ---------- */
-const cv = $('sky'), cx = cv.getContext('2d');
-let W,H;
-function size(){ const r = Math.min(devicePixelRatio||1,2); W=innerWidth; H=innerHeight; cv.width=W*r; cv.height=H*r; cx.setTransform(r,0,0,r,0,0) }
-addEventListener('resize',size); size();
-const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const snow = Array.from({length:calm?30:110},()=>({x:Math.random(),y:Math.random(),r:Math.random()*2+.5,v:Math.random()*.6+.2}));
-const rockets = [], sparks = [], confetti = [];
-const rand = (a,b)=>a+Math.random()*(b-a);
-function launch(x){
-  const g=.09, peak = rand(H*.08,H*.45);
-  rockets.push({x:x??rand(W*.1,W*.9), y:H, vy:-Math.sqrt(2*g*(H-peak)), hue:rand(0,360)});
-}
-function burst(r){
-  const n = calm?40:rand(90,150)|0, ring = Math.random()<.3, power = rand(3.5,7)*Math.min(1,Math.max(.6,W/900));
-  for(let i=0;i<n;i++){
-    const a = i/n*Math.PI*2+rand(-.05,.05), v = ring ? power : power*Math.sqrt(Math.random());
-    sparks.push({x:r.x,y:r.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:1,fade:rand(.008,.018),hue:r.hue+rand(-20,20)});
-  }
-  boom();
-}
-let prev = 0, nextRocket = 0;
-function frame(t){
-  requestAnimationFrame(frame);
-  const k = Math.min(3,(t-prev)/16.67||1); prev=t;
-  cx.clearRect(0,0,W,H);
-  cx.fillStyle='rgba(255,255,255,.55)';
-  for(const f of snow){ f.y+=f.v*k/H; if(f.y>1){f.y=0;f.x=Math.random()} cx.beginPath(); cx.arc(f.x*W+Math.sin(t/1500+f.r*9)*12, f.y*H, f.r, 0, 7); cx.fill() }
-  if(partying && t>nextRocket){
-    launch(); if(!calm && Math.random()<.45) launch();
-    nextRocket = t + (calm?1500:rand(220,650));
-  }
-  if(partying && !calm && confetti.length<90 && Math.random()<.4) confetti.push({x:rand(0,W),y:-10,v:rand(1,3),a:rand(0,6),hue:rand(0,360)});
-  cx.globalCompositeOperation='lighter';
-  for(let i=rockets.length-1;i>=0;i--){
-    const r=rockets[i]; r.y+=r.vy*k; r.vy+=.09*k;
-    cx.fillStyle=`hsl(${r.hue} 100% 80%)`; cx.fillRect(r.x-1.5,r.y,3,12);
-    if(r.vy>=-.5){ rockets.splice(i,1); burst(r) }
-  }
-  cx.lineWidth=2.4; cx.lineCap='round';
-  for(let i=sparks.length-1;i>=0;i--){
-    const s=sparks[i]; s.x+=s.vx*k; s.y+=s.vy*k; s.vy+=.05*k; s.vx*=.982**k; s.vy*=.982**k; s.life-=s.fade*k;
-    if(s.life<=0){ sparks.splice(i,1); continue }
-    cx.strokeStyle=`hsla(${s.hue},100%,65%,${s.life})`;
-    cx.beginPath(); cx.moveTo(s.x,s.y); cx.lineTo(s.x-s.vx*3,s.y-s.vy*3); cx.stroke();
-  }
-  cx.globalCompositeOperation='source-over';
-  for(let i=confetti.length-1;i>=0;i--){
-    const c=confetti[i]; c.y+=c.v*k; c.a+=.08*k; c.x+=Math.sin(c.a)*k;
-    if(c.y>H){ confetti.splice(i,1); continue }
-    cx.fillStyle=`hsl(${c.hue} 90% 65%)`; cx.fillRect(c.x,c.y,8*Math.abs(Math.cos(c.a))+1,5);
-  }
-}
-requestAnimationFrame(frame);
-
-/* ---------- звук (синтезований, вмикається кнопкою) ---------- */
-let ac, out, sound = false, songTimer;
-function hush(){ clearTimeout(songTimer); if(ac){ out?.disconnect(); out = ac.createGain(); out.connect(ac.destination) } }
-function tone(freq, delay, len, vol, type='triangle'){
-  if(!sound) return;
-  const t = ac.currentTime+delay, o = ac.createOscillator(), g = ac.createGain();
-  o.type=type; o.frequency.value=freq;
-  g.gain.setValueAtTime(vol,t); g.gain.exponentialRampToValueAtTime(.001,t+len);
-  o.connect(g).connect(out); o.start(t); o.stop(t+len);
-}
-function boom(){
-  if(!sound) return;
-  const len=.9, b=ac.createBuffer(1,ac.sampleRate*len,ac.sampleRate), d=b.getChannelData(0);
-  for(let i=0;i<d.length;i++) d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,3);
-  const s=ac.createBufferSource(), f=ac.createBiquadFilter(), g=ac.createGain();
-  s.buffer=b; f.type='lowpass'; f.frequency.value=rand(300,900); g.gain.value=.35;
-  s.connect(f).connect(g).connect(out); s.start();
-}
-/* «Щедрик» М. Леонтовича */
-function playSong(){
-  clearTimeout(songTimer);
-  if(!sound || !partying) return;
-  const B=.17, motif=[[932,2],[880,1],[932,1],[784,2]];
-  let t=0;
-  for(let bar=0;bar<8;bar++) for(const [f,n] of motif){ tone(f,t,B*n*1.3,.14); if(bar>3) tone(f/2,t,B*n*1.3,.07,'sine'); t+=B*n }
-  songTimer = setTimeout(playSong, t*1000+2500);
-}
-function setSound(on, remember=true){
-  if(on){ try{ ac ||= new AudioContext(); ac.resume() }catch{ return } }
-  sound = on; hush();
-  if(remember) store.set('ny-sound', on?'1':'0');
-  label();
-  if(on) playSong();
-}
-function label(){
-  $('snd').textContent = (sound?'🔊 ':'🔇 ') + tr(sound?'off':'on');
-  $('snd').setAttribute('aria-pressed',sound);
-}
-
-/* ---------- меню і повний екран ---------- */
-function openMenu(){ $('menu').hidden = false; $('gear').setAttribute('aria-expanded',true) }
-function closeMenu(){ $('menu').hidden = true; $('gear').setAttribute('aria-expanded',false) }
-$('gear').onclick = () => $('menu').hidden ? openMenu() : closeMenu();
-addEventListener('pointerdown', e => { if(!e.target.closest('#menu,#gear')) closeMenu() });
-
-let idleTimer;
-function wake(){
-  document.body.classList.remove('idle'); clearTimeout(idleTimer);
-  idleTimer = setTimeout(()=>{ if($('menu').hidden) document.body.classList.add('idle') }, 3000);
-}
-for(const e of ['pointermove','pointerdown','keydown']) addEventListener(e,wake);
-wake();
-
-// «чистий» режим: на екрані лише свято; на iPhone, де немає Fullscreen API, це його заміна
-const clean = on => { document.body.classList.toggle('clean',on); if(on) closeMenu() };
-function enterFull(){
-  clean(true);
-  document.documentElement.requestFullscreen?.().catch(()=>{});
-}
-function exitFull(){
-  clean(false);
-  if(document.fullscreenElement) document.exitFullscreen().catch(()=>{});
-  wake();
-}
-const toggleFull = () => document.body.classList.contains('clean') ? exitFull() : enterFull();
-document.addEventListener('fullscreenchange',()=>clean(!!document.fullscreenElement));
-let lastTap = 0;
-addEventListener('pointerup', e => {
-  if(!document.body.classList.contains('clean')) return;
-  if(e.timeStamp-lastTap < 400) exitFull();
-  lastTap = e.timeStamp;
-});
-
-addEventListener('keydown', e => {
-  if(e.key==='Escape'){ closeMenu(); exitFull(); return }
-  if(e.ctrlKey||e.metaKey||e.altKey||e.target.closest('input,select')) return;
-  if(e.code==='KeyF') toggleFull();
-  if(e.code==='KeyM') setSound(!sound);
-});
-
-// не даємо екрану згаснути
-const stayAwake = () => { if(!document.hidden) navigator.wakeLock?.request('screen').catch(()=>{}) };
-document.addEventListener('visibilitychange',stayAwake); stayAwake();
-
-/* ---------- керування ---------- */
-function applyLang(){
-  document.documentElement.lang = lang;
-  document.title = tr('title');
-  document.querySelectorAll('[data-t]').forEach(e => e.textContent = tr(e.dataset.t));
-  $('who').placeholder = tr('optional');
-  $('gear').setAttribute('aria-label',tr('settings'));
-  label(); fillZones(); restartScenes(); tick();
-}
-// якщо сторінку відкрили за посиланням із параметрами, нові вибори мають лишатись після перезавантаження
-const forget = () => history.replaceState(null,'',location.pathname+location.search);
-
-for(const [k,v] of Object.entries(T)) $('lang').append(new Option(v.label,k));
-$('lang').value = lang;
-$('lang').onchange = () => { lang = $('lang').value; store.set('ny-lang',lang); forget(); applyLang() };
-$('tz').onchange = () => { zone = $('tz').value; store.set('ny-tz',zone); forget(); stopParty(); dismissed=''; tick() };
-$('who').value = (params.get('name') ?? store.get('ny-who') ?? '').slice(0,30);
-$('who').oninput = () => { store.set('ny-who',$('who').value); forget(); restartScenes() };
-$('test').onclick = () => { closeMenu(); stopParty(); setSound(true,false); rehearsal = Date.now()+10000; tick() };
-$('snd').onclick = () => setSound(!sound);
-$('full').onclick = enterFull;
-$('back').onclick = () => { dismissed = zone+parts(Date.now(),zone).year; stopParty(); closeMenu(); tick() };
-$('share').onclick = async () => {
-  const q = new URLSearchParams({lang, tz:zone});
-  if($('who').value.trim()) q.set('name',$('who').value.trim());
-  const url = location.href.split('#')[0]+'#'+q;
-  try{ await navigator.clipboard.writeText(url); $('share').textContent = tr('copied'); setTimeout(()=>$('share').textContent=tr('share'),1500) }
-  catch{ history.replaceState(null,'','#'+q); $('share').textContent = '↑ URL' } // буфер недоступний: посилання вже в адресному рядку
-};
-addEventListener('hashchange',()=>location.reload());
-// звук був увімкнений минулого разу: браузер дозволить його лише після першого дотику
-if(store.get('ny-sound')==='1') addEventListener('pointerdown', e => { if(!sound && !e.target.closest('#snd')) setSound(true) }, {once:true});
-
-applyLang();
-tick();
-setInterval(tick,200);
-</script>
-</body>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
 </html>

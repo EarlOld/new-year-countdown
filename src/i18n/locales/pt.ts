@@ -1,0 +1,31 @@
+import type { Locale } from '../types';
+
+export const pt: Locale = {
+  nativeName: 'Português',
+  title: 'Contagem para o Ano Novo',
+  heading: 'Para {y} faltam',
+  settings: 'Definições',
+  language: 'Idioma',
+  timeZone: 'Fuso horário',
+  name: 'Quem saudamos',
+  namePlaceholder: 'opcional',
+  soundOn: 'Ligar som',
+  soundOff: 'Desligar som',
+  full: 'Ecrã inteiro',
+  test: 'Ensaio em 10 segundos',
+  back: 'Voltar ao relógio',
+  share: 'Copiar ligação',
+  copied: 'Copiado',
+  help: 'F — ecrã inteiro, M — som. Para sair: Esc ou toque duplo.',
+  zoneMine: 'O seu fuso',
+  zonePopular: 'Populares',
+  zoneAll: 'Todos',
+  greetingPrefix: '{n}, ',
+  scenes: [
+    ['Feliz Ano Novo!', 'Os melhores votos!'],
+    ['Tudo de bom!', 'Que todos os planos se realizem'],
+    ['Paz e carinho', 'Que os seus estejam perto e com saúde'],
+    ['Alegria e sorte', 'Novas conquistas, viagens e dias felizes'],
+    ['Bem-vindo, {y}!', 'Que seja o melhor ano'],
+  ],
+};

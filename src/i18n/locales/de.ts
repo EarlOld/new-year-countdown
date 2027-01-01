@@ -1,0 +1,31 @@
+import type { Locale } from '../types';
+
+export const de: Locale = {
+  nativeName: 'Deutsch',
+  title: 'Countdown bis Neujahr',
+  heading: 'Noch bis {y}',
+  settings: 'Einstellungen',
+  language: 'Sprache',
+  timeZone: 'Zeitzone',
+  name: 'Wen grüßen wir',
+  namePlaceholder: 'optional',
+  soundOn: 'Ton einschalten',
+  soundOff: 'Ton ausschalten',
+  full: 'Vollbild',
+  test: 'Probe in 10 Sekunden',
+  back: 'Zurück zur Uhr',
+  share: 'Link kopieren',
+  copied: 'Kopiert',
+  help: 'F — Vollbild, M — Ton. Vollbild verlassen: Esc oder Doppeltippen.',
+  zoneMine: 'Deine Zone',
+  zonePopular: 'Beliebt',
+  zoneAll: 'Alle',
+  greetingPrefix: '{n}, ',
+  scenes: [
+    ['Frohes neues Jahr!', 'Herzliche Grüße!'],
+    ['Alles Gute!', 'Mögen alle Pläne gelingen'],
+    ['Frieden und Wärme', 'Mögen die Liebsten nah und gesund sein'],
+    ['Glück und Freude', 'Neue Erfolge, Reisen und helle Tage'],
+    ['Willkommen, {y}!', 'Möge es das beste Jahr werden'],
+  ],
+};

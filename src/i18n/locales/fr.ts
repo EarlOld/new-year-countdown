@@ -1,0 +1,31 @@
+import type { Locale } from '../types';
+
+export const fr: Locale = {
+  nativeName: 'Français',
+  title: 'Compte à rebours du Nouvel An',
+  heading: 'Avant {y}, il reste',
+  settings: 'Réglages',
+  language: 'Langue',
+  timeZone: 'Fuseau horaire',
+  name: 'Qui fêtons-nous',
+  namePlaceholder: 'facultatif',
+  soundOn: 'Activer le son',
+  soundOff: 'Couper le son',
+  full: 'Plein écran',
+  test: 'Répétition dans 10 secondes',
+  back: 'Retour à l’horloge',
+  share: 'Copier le lien',
+  copied: 'Copié',
+  help: 'F — plein écran, M — son. Quitter le plein écran : Échap ou double appui.',
+  zoneMine: 'Votre fuseau',
+  zonePopular: 'Populaires',
+  zoneAll: 'Tous',
+  greetingPrefix: '{n}, ',
+  scenes: [
+    ['Bonne année !', 'Nos vœux les plus chaleureux'],
+    ['Meilleurs vœux !', 'Que tous vos projets se réalisent'],
+    ['Paix et douceur', 'Que vos proches soient près de vous et en bonne santé'],
+    ['Joie et chance', 'De nouvelles réussites, des voyages et de beaux jours'],
+    ['Bienvenue, {y} !', 'Que ce soit la plus belle année'],
+  ],
+};

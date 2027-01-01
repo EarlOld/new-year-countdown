@@ -1,0 +1,31 @@
+import type { Locale } from '../types';
+
+export const en: Locale = {
+  nativeName: 'English',
+  title: 'New Year Countdown',
+  heading: 'Time left until {y}',
+  settings: 'Settings',
+  language: 'Language',
+  timeZone: 'Time zone',
+  name: 'Who are we greeting',
+  namePlaceholder: 'optional',
+  soundOn: 'Turn sound on',
+  soundOff: 'Turn sound off',
+  full: 'Full screen',
+  test: 'Rehearse in 10 seconds',
+  back: 'Back to the clock',
+  share: 'Copy link',
+  copied: 'Copied',
+  help: 'F — full screen, M — sound. To leave full screen: Esc or double tap.',
+  zoneMine: 'Your zone',
+  zonePopular: 'Popular',
+  zoneAll: 'All',
+  greetingPrefix: '{n}, ',
+  scenes: [
+    ['Cheers to {y}!', 'Warmest wishes!'],
+    ['All the very best!', 'May all your plans come true'],
+    ['Peace and warmth', 'May your loved ones be near and healthy'],
+    ['Joy and good luck', 'New wins, new journeys, bright days'],
+    ['Welcome, {y}!', 'May it be the best year yet'],
+  ],
+};

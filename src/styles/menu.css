@@ -1,0 +1,95 @@
+#gear {
+  position: fixed;
+  z-index: 5;
+  top: max(14px, env(safe-area-inset-top));
+  right: 14px;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  font-size: 22px;
+  line-height: 1;
+  transition: opacity 0.5s;
+}
+
+#menu {
+  position: fixed;
+  z-index: 4;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(340px, 100%);
+  overflow-y: auto;
+  background: rgba(18, 13, 51, 0.97);
+  border-left: 1px solid var(--line);
+  padding: 72px 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  text-align: left;
+}
+
+#menu label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--mute);
+}
+
+#menu p {
+  font-size: 10px;
+  line-height: 1.7;
+  color: var(--mute);
+  margin-top: auto;
+}
+
+.idle #gear:not([aria-expanded='true']):not(:focus-visible) {
+  opacity: 0;
+}
+
+.clean,
+.idle {
+  cursor: none;
+}
+
+.clean #gear,
+.clean #menu {
+  display: none !important;
+}
+
+select,
+input,
+button {
+  font: inherit;
+  font-size: 13px;
+  color: var(--ink);
+  background: #1c1647;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 11px 18px;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:hover {
+  border-color: var(--gold);
+}
+
+button.primary {
+  background: var(--gold);
+  color: #221700;
+  border-color: var(--gold);
+  font-weight: 600;
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+select,
+input {
+  width: 100%;
+}

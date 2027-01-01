@@ -1,0 +1,31 @@
+import type { Locale } from '../types';
+
+export const es: Locale = {
+  nativeName: 'Español',
+  title: 'Cuenta atrás para Año Nuevo',
+  heading: 'Para {y} faltan',
+  settings: 'Ajustes',
+  language: 'Idioma',
+  timeZone: 'Zona horaria',
+  name: 'A quién felicitamos',
+  namePlaceholder: 'opcional',
+  soundOn: 'Activar sonido',
+  soundOff: 'Silenciar',
+  full: 'Pantalla completa',
+  test: 'Ensayo en 10 segundos',
+  back: 'Volver al reloj',
+  share: 'Copiar enlace',
+  copied: 'Copiado',
+  help: 'F — pantalla completa, M — sonido. Para salir: Esc o doble toque.',
+  zoneMine: 'Tu zona',
+  zonePopular: 'Populares',
+  zoneAll: 'Todas',
+  greetingPrefix: '{n}, ',
+  scenes: [
+    ['¡Feliz Año Nuevo!', '¡Nuestros mejores deseos!'],
+    ['¡Todo lo mejor!', 'Que se cumplan todos tus planes'],
+    ['Paz y calidez', 'Que los tuyos estén cerca y con salud'],
+    ['Alegría y suerte', 'Nuevos logros, viajes y días felices'],
+    ['¡Bienvenido, {y}!', 'Que sea el mejor año'],
+  ],
+};

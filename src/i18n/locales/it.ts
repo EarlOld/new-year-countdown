@@ -1,0 +1,31 @@
+import type { Locale } from '../types';
+
+export const it: Locale = {
+  nativeName: 'Italiano',
+  title: 'Conto alla rovescia per Capodanno',
+  heading: 'Al {y} mancano',
+  settings: 'Impostazioni',
+  language: 'Lingua',
+  timeZone: 'Fuso orario',
+  name: 'Chi festeggiamo',
+  namePlaceholder: 'facoltativo',
+  soundOn: 'Attiva audio',
+  soundOff: 'Disattiva audio',
+  full: 'Schermo intero',
+  test: 'Prova tra 10 secondi',
+  back: 'Torna all’orologio',
+  share: 'Copia link',
+  copied: 'Copiato',
+  help: 'F — schermo intero, M — audio. Per uscire: Esc o doppio tocco.',
+  zoneMine: 'Il tuo fuso',
+  zonePopular: 'Popolari',
+  zoneAll: 'Tutti',
+  greetingPrefix: '{n}, ',
+  scenes: [
+    ['Buon anno!', 'I nostri migliori auguri!'],
+    ['Tante belle cose!', 'Che tutti i tuoi progetti si avverino'],
+    ['Pace e calore', 'Che i tuoi cari siano vicini e in salute'],
+    ['Gioia e fortuna', 'Nuovi successi, viaggi e giorni felici'],
+    ['Benvenuto, {y}!', 'Che sia l’anno più bello'],
+  ],
+};

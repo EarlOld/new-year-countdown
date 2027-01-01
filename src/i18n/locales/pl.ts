@@ -1,0 +1,31 @@
+import type { Locale } from '../types';
+
+export const pl: Locale = {
+  nativeName: 'Polski',
+  title: 'Do Nowego Roku',
+  heading: 'Do {y} roku zostało',
+  settings: 'Ustawienia',
+  language: 'Język',
+  timeZone: 'Strefa czasowa',
+  name: 'Komu składamy życzenia',
+  namePlaceholder: 'opcjonalnie',
+  soundOn: 'Włącz dźwięk',
+  soundOff: 'Wyłącz dźwięk',
+  full: 'Pełny ekran',
+  test: 'Próba za 10 sekund',
+  back: 'Wróć do zegara',
+  share: 'Kopiuj link',
+  copied: 'Skopiowano',
+  help: 'F — pełny ekran, M — dźwięk. Wyjście z pełnego ekranu: Esc lub podwójne dotknięcie.',
+  zoneMine: 'Twoja strefa',
+  zonePopular: 'Popularne',
+  zoneAll: 'Wszystkie',
+  greetingPrefix: '{n}, ',
+  scenes: [
+    ['Szczęśliwego Nowego Roku!', 'Serdeczne życzenia!'],
+    ['Wszystkiego najlepszego!', 'Niech spełnią się wszystkie plany'],
+    ['Pokoju i ciepła', 'Niech bliscy będą obok i w zdrowiu'],
+    ['Radości i szczęścia', 'Nowych sukcesów, podróży i pięknych dni'],
+    ['Witaj, {y}!', 'Niech to będzie najlepszy rok'],
+  ],
+};

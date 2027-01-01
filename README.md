@@ -10,4 +10,27 @@ Pick a time zone and wait for midnight: fireworks, confetti, an animated greetin
 - sound toggle (`M`), 10-second rehearsal
 - shareable link: `#lang=uk&tz=Europe/Kyiv&name=Ostap`
 
-A single `index.html`, no build step. Open it in a browser and it works.
+## Development
+
+TypeScript + [Vite](https://vite.dev), no UI framework. Needs Node.js 22.12 or newer.
+
+```bash
+npm install
+npm run dev      # local server with hot reload
+npm test         # unit tests
+npm run build    # type check and build into dist/
+```
+
+```
+src/
+  app.ts       state and wiring
+  time/        time zones and countdown math
+  i18n/        one file per language
+  party/       greeting scenes
+  effects/     canvas: snow, fireworks, confetti
+  audio/       synthesized sound and melody
+  ui/          clock, menu, full screen, controls
+  styles/
+```
+
+Every push to `main` is tested, built and deployed to GitHub Pages by GitHub Actions.
